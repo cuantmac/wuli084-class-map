@@ -120,6 +120,24 @@
 
   /* ---------- Portrait markers ---------- */
   const mapMarkers = $("#mapMarkers");
+  // Large postcard portraits are never requested at first paint. They are
+  // prefetched on interaction intent and upgraded smoothly after opening.
+  const largePortraits = new Map();
+  function loadLargePortrait(person) {
+    if (!person || !person.large) return null;
+    if (largePortraits.has(person.id)) return largePortraits.get(person.id);
+    const loader = new Image();
+    loader.decoding = "async";
+    const ready = new Promise(resolve => {
+      loader.onload = () => resolve(loader);
+      loader.onerror = () => resolve(null);
+    });
+    loader.src = person.large;
+    const task = { loader, ready };
+    largePortraits.set(person.id, task);
+    return task;
+  }
+
   publishedCities.forEach((city, order) => {
     const membersHere = people.filter(person => person.city === city.id);
     const cluster = document.createElement("div");
@@ -146,6 +164,9 @@
       img.height = 192;
       img.draggable = false;
       button.appendChild(img);
+      button.addEventListener("pointerenter", () => loadLargePortrait(person));
+      button.addEventListener("pointerdown", () => loadLargePortrait(person), { passive: true });
+      button.addEventListener("focus", () => loadLargePortrait(person));
       button.addEventListener("click", () => openProfile(person.id, button));
       pins.appendChild(button);
     });
@@ -177,6 +198,9 @@
       '</span>' +
       '<span class="mate-name">' + escapeHTML(person.name) + '</span>' +
       '<span class="mate-city">' + pinIcon + '<span>' + escapeHTML(city.region) + '</span></span>';
+    card.addEventListener("pointerenter", () => loadLargePortrait(person));
+    card.addEventListener("pointerdown", () => loadLargePortrait(person), { passive: true });
+    card.addEventListener("focus", () => loadLargePortrait(person));
     card.addEventListener("click", () => openProfile(person.id, card));
     matesGrid.appendChild(card);
   });
@@ -190,6 +214,7 @@
   const profileImg = $("#profileImg");
   let activeId = null;
   let lastTrigger = null;
+  let portraitTicket = 0;
 
   function setHighlight(personId) {
     $$(".pin-member.is-active, .mate-card.is-active").forEach(el => el.classList.remove("is-active"));
@@ -208,9 +233,18 @@
     const city = cityById.get(person.city);
     const index = people.findIndex(item => item.id === personId);
     activeId = personId;
-    // Only the small 192px WebP is loaded on first paint. The 384px version
-    // is fetched lazily, and only if this postcard is actually opened.
-    profileImg.src = person.large || person.avatar;
+    // Show the already-cached 192px portrait immediately, then upgrade to the
+    // 384px file as soon as it arrives. Switching classmates mid-load never
+    // lets an old request overwrite the current portrait.
+    const ticket = ++portraitTicket;
+    profileImg.src = person.avatar;
+    const largeTask = loadLargePortrait(person);
+    if (largeTask) {
+      largeTask.ready.then(loader => {
+        if (!loader || ticket !== portraitTicket) return;
+        profileImg.src = person.large;
+      });
+    }
     profileImg.alt = person.name + "的头像";
     $("#profileName").textContent = person.name;
     $("#profileRegion").textContent = city.region;
