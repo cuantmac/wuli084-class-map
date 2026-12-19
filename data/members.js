@@ -1,0 +1,95 @@
+/*
+ * 山海有约 · 矿大物理08-4班同学地图
+ * ------------------------------------------------
+ * 日常维护只需要改这个文件。
+ *
+ * cities：城市及地图排布
+ *   lon / lat    真实经纬度（页面会投影成地图上的小圆点）
+ *   anchor       [x, y] 头像徽章在这张 390 × 390 地图上的中心位置；
+ *                与真实位置不同的时候，页面会自动画一条引导线。
+ *   label        "top" 或 "bottom"，城市名牌在头像组的上方或下方。
+ *   verse        点开同学明信片时展示的一句话。
+ *
+ * members：同学名单（当前发布 12 人；其他人头像已备好在 archive/）
+ *   新增时把 city 设为 cities 中的 id、published 设为 true，
+ *   avatar 指向 192px 小图（地图与名册），large 指向 384px 大图（明信片按需加载）。
+ *   执行 `python tools/optimize_avatars.py` 会自动从 archive 原图生成两套 WebP。
+ */
+window.CLASS_MAP_DATA = {
+  meta: {
+    className: "矿大物理08-4班",
+    schoolLine: "PHYSICS · CLASS 08-4",
+    title: "山海有约",
+    kicker: "同窗分布图",
+    tagline: "散作满天星，各自有山海。",
+    totalMembers: 25
+  },
+
+  cities: [
+    {
+      id: "xining", name: "西宁", region: "青海 · 西宁", shortRegion: "青海",
+      lon: 101.7782, lat: 36.6171, anchor: [179, 174], label: "top",
+      verse: "高原风起，日光落满长街。"
+    },
+    {
+      id: "jiamusi", name: "佳木斯", region: "黑龙江 · 佳木斯", shortRegion: "黑龙江",
+      lon: 130.3616, lat: 46.8096, anchor: [356, 86], label: "bottom",
+      verse: "东极晨光，先照进松花江畔。"
+    },
+    {
+      id: "panzhihua", name: "攀枝花", region: "四川 · 攀枝花", shortRegion: "四川",
+      lon: 101.7186, lat: 26.5823, anchor: [164, 269], label: "bottom",
+      verse: "阳光正好，山河都是暖色。"
+    },
+    {
+      id: "yantai", name: "烟台", region: "山东 · 烟台", shortRegion: "山东",
+      lon: 121.4479, lat: 37.4638, anchor: [285, 140], label: "top",
+      verse: "海风有信，浪花写下归期。"
+    },
+    {
+      id: "shantou", name: "汕头", region: "广东 · 汕头", shortRegion: "广东",
+      lon: 116.6819, lat: 23.3541, anchor: [277, 316], label: "bottom",
+      verse: "潮声入夜，一盏工夫茶慢慢喝。"
+    },
+    {
+      id: "shanghai", name: "上海", region: "上海", shortRegion: "上海",
+      lon: 121.4737, lat: 31.2304, anchor: [340, 244], label: "bottom",
+      verse: "霓虹与江风，都奔向远方。"
+    },
+    {
+      id: "suzhou", name: "苏州", region: "江苏 · 苏州", shortRegion: "江苏",
+      lon: 120.5853, lat: 31.2989, anchor: [338, 177], label: "bottom",
+      verse: "小桥流水，把日子过成园林。"
+    },
+    {
+      id: "xuzhou", name: "徐州", region: "江苏 · 徐州", shortRegion: "江苏",
+      lon: 117.1848, lat: 34.2618, anchor: [273, 191], label: "bottom",
+      verse: "楚风汉韵，云龙湖畔慢看夕阳。"
+    },
+    {
+      id: "quanzhou", name: "泉州", region: "福建 · 泉州", shortRegion: "福建",
+      lon: 118.6757, lat: 24.8685, anchor: [331, 316], label: "bottom",
+      verse: "刺桐花开，古港的风还在讲故事。"
+    },
+    {
+      id: "chengdu", name: "成都", region: "四川 · 成都", shortRegion: "四川",
+      lon: 104.0665, lat: 30.5723, anchor: [214, 214], label: "bottom",
+      verse: "烟火慢煮，天府自有闲适。"
+    }
+  ],
+
+  members: [
+    { id: "yang-zhen", no: 1, name: "杨珍", city: "xining", avatar: "assets/avatars/thumb/yang-zhen-192.webp", large: "assets/avatars/large/yang-zhen-384.webp", published: true },
+    { id: "tang-zhanyuan", no: 2, name: "唐占远", city: "jiamusi", avatar: "assets/avatars/thumb/tang-zhanyuan-192.webp", large: "assets/avatars/large/tang-zhanyuan-384.webp", published: true },
+    { id: "lan-bo", no: 3, name: "兰波", city: "panzhihua", avatar: "assets/avatars/thumb/lan-bo-192.webp", large: "assets/avatars/large/lan-bo-384.webp", published: true },
+    { id: "liu-xiaoyang", no: 4, name: "刘晓阳", city: "yantai", avatar: "assets/avatars/thumb/liu-xiaoyang-192.webp", large: "assets/avatars/large/liu-xiaoyang-384.webp", published: true },
+    { id: "liu-hongkai", no: 5, name: "刘宏恺", city: "shantou", avatar: "assets/avatars/thumb/liu-hongkai-192.webp", large: "assets/avatars/large/liu-hongkai-384.webp", published: true, sourceRemark: "刘洪凯" },
+    { id: "huang-yijia", no: 6, name: "黄逸佳", city: "shanghai", avatar: "assets/avatars/thumb/huang-yijia-192.webp", large: "assets/avatars/large/huang-yijia-384.webp", published: true },
+    { id: "li-zhimin", no: 7, name: "李志敏", city: "suzhou", avatar: "assets/avatars/thumb/li-zhimin-192.webp", large: "assets/avatars/large/li-zhimin-384.webp", published: true },
+    { id: "cuan-zhenyi", no: 8, name: "爨振翼", city: "shanghai", avatar: "assets/avatars/thumb/cuan-zhenyi-192.webp", large: "assets/avatars/large/cuan-zhenyi-384.webp", published: true },
+    { id: "wu-qinfeng", no: 9, name: "吴钦峰", city: "quanzhou", avatar: "assets/avatars/thumb/wu-qinfeng-192.webp", large: "assets/avatars/large/wu-qinfeng-384.webp", published: true },
+    { id: "xiong-wenjun", no: 10, name: "熊文浚", city: "suzhou", avatar: "assets/avatars/thumb/xiong-wenjun-192.webp", large: "assets/avatars/large/xiong-wenjun-384.webp", published: true },
+    { id: "qin-yushun", no: 11, name: "秦毓顺", city: "chengdu", avatar: "assets/avatars/thumb/qin-yushun-192.webp", large: "assets/avatars/large/qin-yushun-384.webp", published: true },
+    { id: "hu-jing", no: 12, name: "胡京", city: "xuzhou", avatar: "assets/avatars/thumb/hu-jing-192.webp", large: "assets/avatars/large/hu-jing-384.webp", published: true }
+  ]
+};
