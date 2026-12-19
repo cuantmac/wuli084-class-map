@@ -6,14 +6,7 @@
 @font-face {
   font-family: "Class Serif";
   src: url("../fonts/noto-serif-sc-subset.woff2") format("woff2");
-  font-weight: 200 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Class Sans";
-  src: url("../fonts/noto-sans-sc-subset.woff2") format("woff2");
-  font-weight: 100 900;
+  font-weight: 500 900;
   font-style: normal;
   font-display: swap;
 }
@@ -40,7 +33,9 @@
   --gold: #e2b66d;
   --gold-deep: #aa752c;
   --font-serif: "Class Serif", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
-  --font-sans: "Class Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* Body/UI text uses the phone's high-quality system sans (PingFang SC on iOS,
+     Noto Sans CJK on Android). Keeping it native saves ~127 KiB on first load. */
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-brush: "Shan Hai Brush", "Ma Shan Zheng", var(--font-serif);
   --font-num: Georgia, "Times New Roman", var(--font-serif);
   --ease-out: cubic-bezier(.2, .75, .25, 1);
