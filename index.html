@@ -6,7 +6,13 @@
   <meta name="theme-color" content="#f4eedf">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
-  <meta name="build-version" content="18-a7d93ea54745">
+  <meta name="build-version" content="18-b22f5d75f078">
+  <script>
+    // 尽早注册「纯网络」Service Worker；不支持或被拦截时页面照常工作。
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {});
+    }
+  </script>
   <meta name="description" content="矿大物理08-4班同窗地图：循着头像，看看老同学都在哪座城。">
   <title>山海有约 · 矿大物理08-4班同学地图</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23153e36'/%3E%3Cpath d='M9 45l14-21 10 13 8-10 14 18' fill='none' stroke='%23f4eedf' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='47' cy='15' r='5' fill='%23ed7651'/%3E%3C/svg%3E">
@@ -226,6 +232,6 @@
 
   <noscript><div class="noscript">请开启 JavaScript 后查看同窗地图与互动名册。</div></noscript>
   <script src="data/members.js?v=0ef3b1f2ac"></script>
-  <script src="assets/js/app.js?v=ee47af8669"></script>
+  <script src="assets/js/app.js?v=c2321b763e"></script>
 </body>
 </html>

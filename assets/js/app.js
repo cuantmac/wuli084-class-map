@@ -388,6 +388,12 @@
       .catch(() => {});
   }
 
+  // Back/forward cache could restore a previously rendered document without a
+  // network request. Reload it so even history navigation gets fresh resources.
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) window.location.reload();
+  });
+
   // On narrow screens the serif headline can be slightly wider in a fallback
   // font; keep the decorative sun behind the headline from creating overflow.
   document.documentElement.classList.add("ready");
