@@ -298,7 +298,8 @@ h1 { margin: 0; padding: 0; font-weight: 400; }
 .map-card-top {
   position: absolute;
   z-index: 5;
-  top: 17px;
+  top: 8px;
+  line-height: 1.45;
   left: 20px;
   right: 19px;
   display: flex;
@@ -316,7 +317,7 @@ h1 { margin: 0; padding: 0; font-weight: 400; }
 .map-space {
   position: relative;
   width: 100%;
-  aspect-ratio: 390 / 460;
+  aspect-ratio: 390 / 480;
   container-type: inline-size;
   --u: calc(100cqw / 390);
   user-select: none;

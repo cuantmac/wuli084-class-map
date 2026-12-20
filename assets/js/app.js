@@ -6,7 +6,7 @@
   if (!data || !Array.isArray(data.members) || !Array.isArray(data.cities)) return;
 
   const W = 390;
-  const STAGE_H = 460; // slightly taller atlas keeps crowded eastern callouts legible
+  const STAGE_H = 480; // taller atlas keeps the northeast and eastern callouts legible
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const pad2 = n => String(n).padStart(2, "0");

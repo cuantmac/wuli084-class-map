@@ -5,12 +5,12 @@
  *
  * cities：城市及地图排布
  *   lon / lat    真实经纬度（页面会投影成地图上的小圆点）
- *   anchor       [x, y] 头像徽章在这张 390 × 460 地图上的中心位置；
+ *   anchor       [x, y] 头像徽章在这张 390 × 480 地图上的中心位置；
  *                与真实位置不同的时候，页面会自动画一条引导线。
  *   label        "top" 或 "bottom"，城市名牌在头像组的上方或下方。
  *   verse        点开同学明信片时展示的一句话。
  *
- * members：同学名单（当前发布 18 人；其他人头像已备好在 archive/）
+ * members：同学名单（当前发布 19 人；其他人头像已备好在 archive/）
  *   新增时把 city 设为 cities 中的 id、published 设为 true，
  *   avatar 指向 192px 小图（地图与名册），large 指向 384px 大图（明信片按需加载）。
  *   执行 `python tools/optimize_avatars.py` 会自动从 archive 原图生成两套 WebP。
@@ -38,7 +38,7 @@ window.CLASS_MAP_DATA = {
     },
     {
       id: "jiamusi", name: "佳木斯", region: "黑龙江 · 佳木斯", shortRegion: "黑龙江",
-      lon: 130.3616, lat: 46.8096, anchor: [356, 86], label: "bottom",
+      lon: 130.3616, lat: 46.8096, anchor: [360, 84], label: "top",
       verse: "东极晨光，先照进松花江畔。"
     },
     {
@@ -53,7 +53,7 @@ window.CLASS_MAP_DATA = {
     },
     {
       id: "yantai", name: "烟台", region: "山东 · 烟台", shortRegion: "山东",
-      lon: 121.4479, lat: 37.4638, anchor: [285, 140], label: "top",
+      lon: 121.4479, lat: 37.4638, anchor: [285, 143], label: "top",
       verse: "海风有信，浪花写下归期。"
     },
     {
@@ -63,17 +63,17 @@ window.CLASS_MAP_DATA = {
     },
     {
       id: "shantou", name: "汕头", region: "广东 · 汕头", shortRegion: "广东",
-      lon: 116.6819, lat: 23.3541, anchor: [277, 389], label: "bottom",
+      lon: 116.6819, lat: 23.3541, anchor: [277, 406], label: "bottom",
       verse: "潮声入夜，一盏工夫茶慢慢喝。"
     },
     {
       id: "shanghai", name: "上海", region: "上海", shortRegion: "上海",
-      lon: 121.4737, lat: 31.2304, anchor: [340, 244], label: "bottom",
+      lon: 121.4737, lat: 31.2304, anchor: [340, 261], label: "bottom",
       verse: "霓虹与江风，都奔向远方。"
     },
     {
       id: "suzhou", name: "苏州", region: "江苏 · 苏州", shortRegion: "江苏",
-      lon: 120.5853, lat: 31.2989, anchor: [344, 177], label: "bottom",
+      lon: 120.5853, lat: 31.2989, anchor: [344, 193], label: "bottom",
       verse: "小桥流水，把日子过成园林。"
     },
     {
@@ -88,7 +88,7 @@ window.CLASS_MAP_DATA = {
     },
     {
       id: "quanzhou", name: "泉州", region: "福建 · 泉州", shortRegion: "福建",
-      lon: 118.6757, lat: 24.8685, anchor: [331, 389], label: "bottom",
+      lon: 118.6757, lat: 24.8685, anchor: [331, 406], label: "bottom",
       verse: "刺桐花开，古港的风还在讲故事。"
     },
     {
@@ -103,8 +103,13 @@ window.CLASS_MAP_DATA = {
     },
     {
       id: "hefei", name: "合肥", region: "安徽 · 合肥", shortRegion: "安徽",
-      lon: 117.2272, lat: 31.8206, anchor: [295, 315], label: "bottom",
+      lon: 117.2272, lat: 31.8206, anchor: [295, 332], label: "bottom",
       verse: "江淮之间，庐州月色正温柔。"
+    },
+    {
+      id: "changchun", name: "长春", region: "吉林 · 长春", shortRegion: "吉林",
+      lon: 125.3245, lat: 43.8868, anchor: [330, 122], label: "bottom",
+      verse: "北国春城，净月潭畔风也温柔。"
     }
   ],
 
@@ -126,6 +131,7 @@ window.CLASS_MAP_DATA = {
     { id: "tong-lingling", no: 15, name: "童岭岭", city: "ledu", avatar: "assets/avatars/thumb/tong-lingling-192.webp", large: "assets/avatars/large/tong-lingling-384.webp", published: true, sourceRemark: "童玲玲" },
     { id: "wang-xiaojun", no: 16, name: "王晓军", city: "dezhou", avatar: "assets/avatars/thumb/wang-xiaojun-192.webp", large: "assets/avatars/large/wang-xiaojun-384.webp", published: true },
     { id: "jun", no: 17, name: "赵军", city: "kuerle", avatar: "assets/avatars/thumb/jun-192.webp", large: "assets/avatars/large/jun-384.webp", published: true, sourceRemark: "军" },
-    { id: "feng-yaoyao", no: 18, name: "冯耀耀", city: "hefei", avatar: "assets/avatars/thumb/feng-yaoyao-192.webp", large: "assets/avatars/large/feng-yaoyao-384.webp", published: true }
+    { id: "feng-yaoyao", no: 18, name: "冯耀耀", city: "hefei", avatar: "assets/avatars/thumb/feng-yaoyao-192.webp", large: "assets/avatars/large/feng-yaoyao-384.webp", published: true },
+    { id: "zhang-bairui", no: 19, name: "张柏瑞", city: "changchun", avatar: "assets/avatars/thumb/zhang-bairui-192.webp", large: "assets/avatars/large/zhang-bairui-384.webp", published: true }
   ]
 };
