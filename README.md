@@ -2,7 +2,9 @@
 
 移动端同窗足迹地图，在线访问：
 
-**https://cuantmac.github.io/wuli084-class-map/**
+**https://cuantmac.github.io/wuli084-class-map/?v=18-a7d93ea54745**
+
+> 本版为 18 人版（Vol. 02）。CSS、JS、数据文件均带内容哈希版本号；页面运行时会检查 `version.json`，后续更新会自动切换到新版本。
 
 ## 当前版本
 

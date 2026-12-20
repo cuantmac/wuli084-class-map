@@ -365,6 +365,29 @@
     roster.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   });
 
+  // Cache-busting self check for future releases. A tiny uncached manifest is
+  // compared with the build stamp in this HTML; if a newer deployment exists,
+  // open it under a fresh query URL so the browser cannot reuse old JS/CSS/data.
+  const buildMeta = document.querySelector('meta[name="build-version"]');
+  if (buildMeta && /^https?:$/.test(location.protocol)) {
+    const currentBuild = buildMeta.getAttribute("content") || "";
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+      .then(response => response.ok ? response.json() : null)
+      .then(info => {
+        const latest = info && info.version;
+        if (!latest || latest === currentBuild) return;
+        const guard = "class-map-auto-update:" + latest;
+        try {
+          if (sessionStorage.getItem(guard)) return;
+          sessionStorage.setItem(guard, "1");
+        } catch (_) {}
+        const next = new URL(location.href);
+        next.searchParams.set("v", latest);
+        location.replace(next.toString());
+      })
+      .catch(() => {});
+  }
+
   // On narrow screens the serif headline can be slightly wider in a fallback
   // font; keep the decorative sun behind the headline from creating overflow.
   document.documentElement.classList.add("ready");
