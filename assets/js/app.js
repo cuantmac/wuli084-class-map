@@ -6,6 +6,7 @@
   if (!data || !Array.isArray(data.members) || !Array.isArray(data.cities)) return;
 
   const W = 390;
+  const STAGE_H = 430; // slightly taller atlas keeps crowded coastal callouts legible
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const pad2 = n => String(n).padStart(2, "0");
@@ -76,7 +77,7 @@
     let sx = 0, sy = 0;
     do {
       sx = random() * W;
-      sy = random() * W;
+      sy = random() * STAGE_H;
     } while (sy < 52 || (sx < 96 && sy > 322));
     const star = svgNode("circle", {
       cx: sx.toFixed(1),
@@ -145,7 +146,7 @@
     cluster.dataset.city = city.id;
     cluster.dataset.count = String(membersHere.length);
     cluster.style.left = (city.anchor[0] / W * 100).toFixed(4) + "%";
-    cluster.style.top = (city.anchor[1] / W * 100).toFixed(4) + "%";
+    cluster.style.top = (city.anchor[1] / STAGE_H * 100).toFixed(4) + "%";
     cluster.style.setProperty("--order", String(order));
 
     const pins = document.createElement("div");
