@@ -8,9 +8,10 @@
  *   anchor       [x, y] 头像徽章在这张 390 × 480 地图上的中心位置；
  *                与真实位置不同的时候，页面会自动画一条引导线。
  *   label        "top" 或 "bottom"，城市名牌在头像组的上方或下方。
+ *   routeVia     可选 [x, y]：自定义虚线引导的二阶贝塞尔控制点（拥挤区域绕行用）。
  *   verse        点开同学明信片时展示的一句话。
  *
- * members：同学名单（当前发布 20 人；其他人头像已备好在 archive/）
+ * members：同学名单（当前发布 21 人；其他人头像已备好在 archive/）
  *   新增时把 city 设为 cities 中的 id、published 设为 true，
  *   avatar 指向 192px 小图（地图与名册），large 指向 384px 大图（明信片按需加载）。
  *   执行 `python tools/optimize_avatars.py` 会自动从 archive 原图生成两套 WebP。
@@ -48,7 +49,7 @@ window.CLASS_MAP_DATA = {
     },
     {
       id: "panzhihua", name: "攀枝花", region: "四川 · 攀枝花", shortRegion: "四川",
-      lon: 101.7186, lat: 26.5823, anchor: [163, 269], label: "bottom",
+      lon: 101.7186, lat: 26.5823, anchor: [135, 345], label: "bottom",
       verse: "阳光正好，山河都是暖色。"
     },
     {
@@ -93,7 +94,7 @@ window.CLASS_MAP_DATA = {
     },
     {
       id: "chengdu", name: "成都", region: "四川 · 成都", shortRegion: "四川",
-      lon: 104.0665, lat: 30.5723, anchor: [207, 220], label: "bottom",
+      lon: 104.0665, lat: 30.5723, anchor: [195, 345], label: "bottom", routeVia: [158, 260],
       verse: "烟火慢煮，天府自有闲适。"
     },
     {
@@ -115,6 +116,11 @@ window.CLASS_MAP_DATA = {
       id: "shenzhen", name: "深圳", region: "广东 · 深圳", shortRegion: "广东",
       lon: 114.0579, lat: 22.5431, anchor: [347, 332], label: "bottom",
       verse: "南海之滨，鹏城灯火与潮共生。"
+    },
+    {
+      id: "chongqing", name: "重庆", region: "重庆", shortRegion: "重庆",
+      lon: 106.5516, lat: 29.5630, anchor: [206, 245], label: "bottom",
+      verse: "两江交汇，山城灯火层层入云。"
     }
   ],
 
@@ -138,6 +144,7 @@ window.CLASS_MAP_DATA = {
     { id: "jun", no: 17, name: "赵军", city: "kuerle", avatar: "assets/avatars/thumb/jun-192.webp", large: "assets/avatars/large/jun-384.webp", published: true, sourceRemark: "军" },
     { id: "feng-yaoyao", no: 18, name: "冯耀耀", city: "hefei", avatar: "assets/avatars/thumb/feng-yaoyao-192.webp", large: "assets/avatars/large/feng-yaoyao-384.webp", published: true },
     { id: "zhang-bairui", no: 19, name: "张柏瑞", city: "changchun", avatar: "assets/avatars/thumb/zhang-bairui-192.webp", large: "assets/avatars/large/zhang-bairui-384.webp", published: true },
-    { id: "yin", no: 20, name: "李科明", city: "shenzhen", avatar: "assets/avatars/thumb/yin-192.webp", large: "assets/avatars/large/yin-384.webp", published: true, sourceRemark: "饮" }
+    { id: "yin", no: 20, name: "李科明", city: "shenzhen", avatar: "assets/avatars/thumb/yin-192.webp", large: "assets/avatars/large/yin-384.webp", published: true, sourceRemark: "饮" },
+    { id: "liu-yingjie", no: 21, name: "刘英杰", city: "chongqing", avatar: "assets/avatars/thumb/liu-yingjie-192.webp", large: "assets/avatars/large/liu-yingjie-384.webp", published: true }
   ]
 };

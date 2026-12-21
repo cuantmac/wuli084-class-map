@@ -108,8 +108,11 @@
 
     if (distance > 4.5) {
       const bow = Math.min(9, distance * 0.16);
-      const mx = (geo.x + anchor[0]) / 2 + (-dy / distance) * bow + (order % 2 ? -1 : 1) * bow * 0.32;
-      const my = (geo.y + anchor[1]) / 2 + (dx / distance) * bow * (order % 2 ? 1 : -1);
+      // Dense clusters can supply an explicit quadratic control point so the
+      // dotted guide bends cleanly around neighbouring portraits and labels.
+      const via = Array.isArray(city.routeVia) && city.routeVia.length === 2 ? city.routeVia : null;
+      const mx = via ? via[0] : (geo.x + anchor[0]) / 2 + (-dy / distance) * bow + (order % 2 ? -1 : 1) * bow * 0.32;
+      const my = via ? via[1] : (geo.y + anchor[1]) / 2 + (dx / distance) * bow * (order % 2 ? 1 : -1);
       const route = svgNode("path", {
         d: `M${geo.x.toFixed(2)} ${geo.y.toFixed(2)} Q${mx.toFixed(2)} ${my.toFixed(2)} ${anchor[0]} ${anchor[1]}`,
         "class": "route",
