@@ -10,7 +10,7 @@
  *   label        "top" 或 "bottom"，城市名牌在头像组的上方或下方。
  *   verse        点开同学明信片时展示的一句话。
  *
- * members：同学名单（当前发布 19 人；其他人头像已备好在 archive/）
+ * members：同学名单（当前发布 20 人；其他人头像已备好在 archive/）
  *   新增时把 city 设为 cities 中的 id、published 设为 true，
  *   avatar 指向 192px 小图（地图与名册），large 指向 384px 大图（明信片按需加载）。
  *   执行 `python tools/optimize_avatars.py` 会自动从 archive 原图生成两套 WebP。
@@ -83,7 +83,7 @@ window.CLASS_MAP_DATA = {
     },
     {
       id: "nanjing", name: "南京", region: "江苏 · 南京", shortRegion: "江苏",
-      lon: 118.7969, lat: 32.0603, anchor: [251, 288], label: "bottom",
+      lon: 118.7969, lat: 32.0603, anchor: [250, 303], label: "bottom",
       verse: "六朝烟雨，梧桐深处是金陵。"
     },
     {
@@ -110,6 +110,11 @@ window.CLASS_MAP_DATA = {
       id: "changchun", name: "长春", region: "吉林 · 长春", shortRegion: "吉林",
       lon: 125.3245, lat: 43.8868, anchor: [330, 122], label: "bottom",
       verse: "北国春城，净月潭畔风也温柔。"
+    },
+    {
+      id: "shenzhen", name: "深圳", region: "广东 · 深圳", shortRegion: "广东",
+      lon: 114.0579, lat: 22.5431, anchor: [347, 332], label: "bottom",
+      verse: "南海之滨，鹏城灯火与潮共生。"
     }
   ],
 
@@ -132,6 +137,7 @@ window.CLASS_MAP_DATA = {
     { id: "wang-xiaojun", no: 16, name: "王晓军", city: "dezhou", avatar: "assets/avatars/thumb/wang-xiaojun-192.webp", large: "assets/avatars/large/wang-xiaojun-384.webp", published: true },
     { id: "jun", no: 17, name: "赵军", city: "kuerle", avatar: "assets/avatars/thumb/jun-192.webp", large: "assets/avatars/large/jun-384.webp", published: true, sourceRemark: "军" },
     { id: "feng-yaoyao", no: 18, name: "冯耀耀", city: "hefei", avatar: "assets/avatars/thumb/feng-yaoyao-192.webp", large: "assets/avatars/large/feng-yaoyao-384.webp", published: true },
-    { id: "zhang-bairui", no: 19, name: "张柏瑞", city: "changchun", avatar: "assets/avatars/thumb/zhang-bairui-192.webp", large: "assets/avatars/large/zhang-bairui-384.webp", published: true }
+    { id: "zhang-bairui", no: 19, name: "张柏瑞", city: "changchun", avatar: "assets/avatars/thumb/zhang-bairui-192.webp", large: "assets/avatars/large/zhang-bairui-384.webp", published: true },
+    { id: "yin", no: 20, name: "李科明", city: "shenzhen", avatar: "assets/avatars/thumb/yin-192.webp", large: "assets/avatars/large/yin-384.webp", published: true, sourceRemark: "饮" }
   ]
 };
